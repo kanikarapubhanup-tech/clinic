@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Swetha SaiPhani Clinics Design System
+   Primary: Light Blue (#3B82F6 variants)
+   Secondary: Teal for healthcare accents
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 210 50% 98%;
+    --foreground: 215 25% 15%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    /* Popover surfaces */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary - Light Smooth Sky Blue */
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Blue Tint */
+    --secondary: 199 100% 96%;
+    --secondary-foreground: 199 89% 38%;
+
+    /* Muted - Subtle backgrounds */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Teal Healthcare */
+    --accent: 174 72% 46%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Error states */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Confirmations */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Alerts */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 199 32% 91%;
+    --input: 199 32% 91%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 210 50% 98%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 199 100% 96%;
+    --sidebar-accent-foreground: 199 89% 38%;
+    --sidebar-border: 199 32% 91%;
+    --sidebar-ring: 199 89% 48%;
+
+    /* Custom healthcare tokens */
+    --clinic-gradient-start: 199 89% 48%;
+    --clinic-gradient-end: 174 72% 56%;
+    --hero-overlay: 199 89% 25%;
+  }
+
+  .dark {
+    --background: 215 25% 9%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 58%;
+    --primary-foreground: 199 25% 9%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 174 72% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 40%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 199 89% 58%;
+
+    --sidebar-background: 215 25% 10%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 199 89% 58%;
+    --sidebar-primary-foreground: 199 25% 9%;
+    --sidebar-accent: 199 25% 16%;
+    --sidebar-accent-foreground: 199 40% 98%;
+    --sidebar-border: 199 25% 22%;
+    --sidebar-ring: 199 89% 58%;
+
+    --clinic-gradient-start: 199 89% 58%;
+    --clinic-gradient-end: 174 72% 60%;
+    --hero-overlay: 199 89% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .clinic-gradient {
+    background: linear-gradient(135deg, hsl(var(--clinic-gradient-start)), hsl(var(--clinic-gradient-end)));
+  }
+
+  .clinic-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--clinic-gradient-start)), hsl(var(--clinic-gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(135deg, hsl(var(--hero-overlay) / 0.9), hsl(var(--clinic-gradient-end) / 0.7));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Animated Headline Styles */
+  .animated-headline {
+    display: inline-block;
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  }
+
+  .headline-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .headline-hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    .animated-headline {
+      transition: none;
+      transform: none;
+    }
+
+    .headline-hidden {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
